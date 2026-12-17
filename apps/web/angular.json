@@ -60,6 +60,14 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json",
+            "prebundle": {
+              "exclude": [
+                "@unmasqued/legacy-import"
+              ]
+            }
+          },
           "configurations": {
             "production": {
               "buildTarget": "web:build:production"
