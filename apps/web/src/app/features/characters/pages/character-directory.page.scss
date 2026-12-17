@@ -156,6 +156,95 @@ h1 {
   font-size: 0.78rem;
 }
 
+.import-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1.5rem;
+  margin-top: 3rem;
+  padding: 1.4rem;
+  border: 1px dashed #d8ccb4;
+  border-radius: 1rem;
+  background: #fbfaf6;
+}
+
+.import-copy p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.import-actions {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.import-button,
+.clear-button {
+  padding: 0.65rem 1rem;
+  border: 1px solid #aa8c59;
+  border-radius: 999px;
+  background: #aa8c59;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.clear-button {
+  background: transparent;
+  color: #6f5934;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.visually-hidden:focus-visible + .import-button,
+.clear-button:focus-visible {
+  outline: 3px solid #aa8c59;
+  outline-offset: 3px;
+}
+
+.visually-hidden:disabled + .import-button {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.import-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.import-status:empty {
+  display: none;
+}
+
+.import-status.error {
+  color: #9b3b2e;
+}
+
+.imported {
+  margin-top: 2.5rem;
+}
+
+.page-heading.compact {
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 560px) {
   .page-heading {
     align-items: flex-start;
@@ -182,5 +271,9 @@ h1 {
 
   .card-trailing .status {
     display: none;
+  }
+
+  .import-panel {
+    grid-template-columns: 1fr;
   }
 }
