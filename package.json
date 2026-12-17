@@ -17,9 +17,12 @@
     "infra:down": "docker compose -f infra/docker-compose.yml down",
     "dev:api": "npm run start:dev --workspace @unmasqued/api",
     "dev:web": "npm run start --workspace web",
-    "lint": "npm run lint --workspaces --if-present",
+    "lint": "oxlint --deny-warnings apps libs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "oxlint": "^1.98.0"
   }
 }

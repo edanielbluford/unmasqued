@@ -14,10 +14,7 @@ describe('character routes', () => {
 
   it('lists the demo player characters and links to their sheets', async () => {
     const harness = await RouterTestingHarness.create();
-    const directory = await harness.navigateByUrl(
-      '/games/sable-harbor/characters',
-      CharacterDirectoryPage,
-    );
+    await harness.navigateByUrl('/games/sable-harbor/characters', CharacterDirectoryPage);
 
     const directoryElement = harness.routeNativeElement;
     expect(directoryElement?.querySelectorAll('.character-card')).toHaveLength(1);
