@@ -1,0 +1,38 @@
+# Local services for development and tests. Start them with `npm run infra:up`
+# from the repository root. Ports are bound to localhost only.
+#
+# The defaults below match .env.example. To change them, set the variables in
+# your shell or run `docker compose --env-file .env -f infra/docker-compose.yml up -d`.
+name: unmasqued
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-unmasqued}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-unmasqued}
+      POSTGRES_DB: ${POSTGRES_DB:-unmasqued}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-unmasqued}", "-d", "${POSTGRES_DB:-unmasqued}"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Catches every email the API sends. Read them at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres-data:
