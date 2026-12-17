@@ -6,12 +6,13 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "test": "ng test --watch=false",
     "storybook": "ng run web:storybook",
-    "build-storybook": "ng run web:build-storybook"
+    "build-storybook": "ng run web:build-storybook",
+    "test:watch": "ng test",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json"
   },
   "private": true,
-  "packageManager": "npm@11.20.0",
   "dependencies": {
     "@angular/common": "^22.2.0",
     "@angular/compiler": "^22.2.0",
@@ -19,6 +20,7 @@
     "@angular/forms": "^22.2.0",
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
+    "@unmasqued/legacy-import": "*",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -31,7 +33,7 @@
     "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.0",
-    "@chromatic-com/storybook": "latest",
+    "@chromatic-com/storybook": "^5.6.0",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",
     "@storybook/addon-onboarding": "^10.6.7",
@@ -41,11 +43,11 @@
     "@vitest/browser-playwright": "5.1.0",
     "@vitest/coverage-v8": "5.1.0",
     "jsdom": "^30.0.0",
-    "playwright": "latest",
+    "playwright": "^1.65.0",
     "prettier": "^3.8.1",
     "storybook": "^10.6.7",
     "typescript": "~6.0.2",
-    "vite": "latest",
+    "vite": "^8.3.8",
     "vitest": "^5.0.0"
   }
 }
