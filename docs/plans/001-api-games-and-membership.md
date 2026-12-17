@@ -1,6 +1,6 @@
 # Plan 001: API, games and membership
 
-Status: proposed · Depends on: `feature/grapevine-import`
+Status: in progress (step 1 of 7 done) · Depends on: `feature/grapevine-import`
 
 ## Goal
 

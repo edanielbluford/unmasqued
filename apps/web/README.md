@@ -158,14 +158,22 @@ rules, then replace the demo data with an authorized API read flow.
 ## Run locally
 
 Use Node.js 26 LTS (tested with 26.13.1; see the repository `.nvmrc`) and npm.
-From `apps/web`, install dependencies and start the browser app:
+Dependencies are installed once, from the repository root, because the
+packages are npm workspaces:
 
 ```powershell
 npm ci
+```
+
+Then, from `apps/web`, start the browser app:
+
+```powershell
 npm start
 ```
 
-The app is served at `http://localhost:4200`. To browse the component
+The app is served at `http://localhost:4200`. Requests to `/api` are proxied
+to the API at `http://127.0.0.1:3000` (see `proxy.conf.json`); start it with
+`npm run dev:api` from the repository root. To browse the component
 documentation, start Storybook in a second terminal:
 
 ```powershell
@@ -176,6 +184,9 @@ Storybook is served at `http://localhost:6006`. Validate changes with:
 
 ```powershell
 npm run build
-npm test -- --watch=false
+npm test
+npm run typecheck
 npm run build-storybook
 ```
+
+`npm test` runs once; use `npm run test:watch` to rerun tests on changes.
