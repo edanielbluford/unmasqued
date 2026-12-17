@@ -135,6 +135,12 @@ The initial browser slice is implemented with synthetic demo data:
   `Characters/Character sheet`.
 - Unknown character IDs show a not-found state.
 
+- "Import from Grapevine" on the character list reads a Grapevine `.gv3` or
+  `.gex` file in the browser with `@unmasqued/legacy-import` (mapped in
+  `tsconfig.json` to `libs/legacy-import`) and lists its characters. Their
+  sheets use labels for the character type, for example Tribe, Rage and Gifts
+  for werewolves. Imported characters live only in memory for the tab.
+
 This is a UI prototype only. The demo data service is not authentication,
 authorization, or persistent storage; no API or database is connected. The
 next product step is to agree on the real player and administrator access

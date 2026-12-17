@@ -31,12 +31,21 @@ optional.
 
 ## Current status
 
-The project currently contains an Angular web app with a first UI slice:
-a demo character list and read-only character sheets, with the sheet component
-documented in Storybook. The characters are synthetic demo data only.
+The project currently contains:
+
+- An Angular web app with a demo character list and read-only character
+  sheets, with the sheet component documented in Storybook. The demo
+  characters are synthetic.
+- A Grapevine importer (`libs/legacy-import`) that reads Grapevine 3 game
+  (`.gv3`) and exchange (`.gex`) files, binary or XML, including all 12
+  character types and the other game records.
+- An "Import from Grapevine" action in the web app. It reads a file in the
+  browser and shows its characters on the same sheet, adapted to each
+  character type. Imported data is kept only in the open tab: nothing is
+  uploaded or saved.
 
 Authentication, authorization, persistent game data, the API, database,
-legacy import/export, and offline synchronization have not been implemented.
+Grapevine export, and offline synchronization have not been implemented.
 
 ## Repository layout
 
@@ -44,9 +53,9 @@ legacy import/export, and offline synchronization have not been implemented.
 - `apps/api/` - planned API application.
 - `libs/api-contracts/` - planned shared API types and contracts.
 - `libs/domain/` - planned server-side game rules and domain model.
-- `libs/legacy-import/` - planned legacy data import and conversion.
+- `libs/legacy-import/` - Grapevine file reader; see its [README](./libs/legacy-import/README.md).
 - `db/migrations/` - planned database migrations.
-- `tests/fixtures/` - test data for import and application behavior.
+- `tests/fixtures/` - test data; `grapevine/` holds real Grapevine files used by the importer tests.
 - `infra/` - planned local development and deployment configuration.
 
 ## Run the web app
