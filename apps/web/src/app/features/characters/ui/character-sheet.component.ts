@@ -60,38 +60,12 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           </div>
         </div>
         <dl class="identity-grid">
-          <div>
-            <dt>Clan</dt>
-            <dd>{{ character().identity.clan || '—' }}</dd>
-          </div>
-          <div>
-            <dt>Generation</dt>
-            <dd>{{ character().identity.generation || '—' }}</dd>
-          </div>
-          <div>
-            <dt>Sect</dt>
-            <dd>{{ character().identity.sect || '—' }}</dd>
-          </div>
-          <div>
-            <dt>Title</dt>
-            <dd>{{ character().identity.title || '—' }}</dd>
-          </div>
-          <div>
-            <dt>Nature</dt>
-            <dd>{{ character().identity.nature || '—' }}</dd>
-          </div>
-          <div>
-            <dt>Demeanor</dt>
-            <dd>{{ character().identity.demeanor || '—' }}</dd>
-          </div>
-          <div>
-            <dt>Coterie / Pack</dt>
-            <dd>{{ character().identity.coterie || '—' }}</dd>
-          </div>
-          <div>
-            <dt>Sire</dt>
-            <dd>{{ character().identity.sire || '—' }}</dd>
-          </div>
+          @for (field of character().identity; track field.label) {
+            <div>
+              <dt>{{ field.label }}</dt>
+              <dd>{{ field.value || '—' }}</dd>
+            </div>
+          }
         </dl>
       </section>
 
@@ -103,52 +77,42 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           </div>
         </div>
         <div class="track-grid">
-          @for (
-            track of [
-              { label: 'Blood', value: character().tracks.blood },
-              { label: 'Willpower', value: character().tracks.willpower },
-              { label: 'Morality traits', value: character().tracks.morality.traits },
-            ];
-            track track.label
-          ) {
+          @for (track of character().tracks; track $index) {
             <section class="track-card" [attr.aria-label]="track.label">
               <span class="track-label">{{ track.label }}</span>
               <span class="track-value"
-                >{{ track.value.current }}<span> / {{ track.value.maximum }}</span></span
+                >{{ track.current }}<span> / {{ track.maximum }}</span></span
               >
-              <span
-                class="track-dots"
-                [attr.aria-label]="track.value.current + ' of ' + track.value.maximum"
-              >
+              <span class="track-dots" [attr.aria-label]="track.current + ' of ' + track.maximum">
                 @for (dot of trackDots; track dot) {
-                  @if (dot <= track.value.maximum) {
-                    <span class="dot" [class.filled]="dot <= track.value.current"></span>
+                  @if (dot <= track.maximum) {
+                    <span class="dot" [class.filled]="dot <= track.current"></span>
                   }
                 }
               </span>
             </section>
           }
-          <section class="morality-card" aria-label="Morality path">
-            <div class="morality-path">
-              <span class="track-label">Morality path</span>
-              <strong>{{ character().tracks.morality.path }}</strong>
-              <span class="aura">Aura {{ character().tracks.morality.aura }}</span>
-            </div>
-            <dl class="virtues">
-              <div>
-                <dt>Self-control / Instinct</dt>
-                <dd>{{ character().tracks.morality.selfControl }}</dd>
-              </div>
-              <div>
-                <dt>Conscience / Conviction</dt>
-                <dd>{{ character().tracks.morality.conscience }}</dd>
-              </div>
-              <div>
-                <dt>Courage</dt>
-                <dd>{{ character().tracks.morality.courage }}</dd>
-              </div>
-            </dl>
-          </section>
+          @if (character().morality; as morality) {
+            <section class="morality-card" aria-label="Morality path">
+              @if (morality.path) {
+                <div class="morality-path">
+                  <span class="track-label">Morality path</span>
+                  <strong>{{ morality.path }}</strong>
+                  @if (morality.aura) {
+                    <span class="aura">Aura {{ morality.aura }}</span>
+                  }
+                </div>
+              }
+              <dl class="virtues">
+                @for (virtue of morality.virtues; track $index) {
+                  <div>
+                    <dt>{{ virtue.label }}</dt>
+                    <dd>{{ virtue.value }}</dd>
+                  </div>
+                }
+              </dl>
+            </section>
+          }
         </div>
       </section>
 
@@ -167,7 +131,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
                 {{ group.label }} <span>{{ total(character().traits.positive[group.key]) }}</span>
               </h3>
               @if (character().traits.positive[group.key].length) {
-                @for (trait of character().traits.positive[group.key]; track trait.name) {
+                @for (trait of character().traits.positive[group.key]; track $index) {
                   <div class="rated-row">
                     <span>{{ trait.name }}</span>
                     <span class="dot-rating" [attr.aria-label]="trait.rating + ' trait dots'">
@@ -200,7 +164,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
                 {{ group.label }} <span>{{ total(character().traits.negative[group.key]) }}</span>
               </h3>
               @if (character().traits.negative[group.key].length) {
-                @for (trait of character().traits.negative[group.key]; track trait.name) {
+                @for (trait of character().traits.negative[group.key]; track $index) {
                   <div class="rated-row">
                     <span>{{ trait.name }}</span>
                     <span class="item-rating">×{{ trait.rating }}</span>
@@ -225,7 +189,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           </div>
           <div class="list-card">
             @if (character().abilities.length) {
-              @for (ability of character().abilities; track ability.name) {
+              @for (ability of character().abilities; track $index) {
                 <div class="rated-row">
                   <span>{{ ability.name }}</span>
                   <span class="item-rating">×{{ ability.rating }}</span>
@@ -241,15 +205,15 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           <div class="section-heading">
             <div>
               <p class="eyebrow">Powers by group</p>
-              <h2 id="disciplines-heading">Disciplines</h2>
+              <h2 id="disciplines-heading">{{ character().labels.powers }}</h2>
             </div>
           </div>
           <div class="discipline-list">
             @if (character().disciplines.length) {
-              @for (discipline of character().disciplines; track discipline.name) {
+              @for (discipline of character().disciplines; track $index) {
                 <section class="discipline-card" [attr.aria-label]="discipline.name">
                   <h3>{{ discipline.name }}</h3>
-                  @for (power of discipline.powers; track power.name) {
+                  @for (power of discipline.powers; track $index) {
                     <div class="rated-row">
                       <span>{{ power.name }}</span>
                       <span class="level">{{ power.level }}</span>
@@ -265,7 +229,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
             <h3>Other special traits</h3>
             @if (character().specialTraits.length) {
               <ul>
-                @for (trait of character().specialTraits; track trait) {
+                @for (trait of character().specialTraits; track $index) {
                   <li>{{ trait }}</li>
                 }
               </ul>
@@ -286,7 +250,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           </div>
           <div class="list-card">
             @if (character().statusTraits.length) {
-              @for (status of character().statusTraits; track status.name) {
+              @for (status of character().statusTraits; track $index) {
                 <div class="rated-row">
                   <span>{{ status.name }}</span>
                   <span class="item-rating">×{{ status.rating }}</span>
@@ -296,18 +260,20 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
               <p class="empty-note">None recorded</p>
             }
           </div>
-          <div class="sub-list">
-            <h3>Rituals</h3>
-            @if (character().rituals.length) {
-              <ul>
-                @for (ritual of character().rituals; track ritual) {
-                  <li>{{ ritual }}</li>
-                }
-              </ul>
-            } @else {
-              <p class="empty-note">None recorded</p>
-            }
-          </div>
+          @if (character().labels.rituals; as ritualsLabel) {
+            <div class="sub-list">
+              <h3>{{ ritualsLabel }}</h3>
+              @if (character().rituals.length) {
+                <ul>
+                  @for (ritual of character().rituals; track $index) {
+                    <li>{{ ritual }}</li>
+                  }
+                </ul>
+              } @else {
+                <p class="empty-note">None recorded</p>
+              }
+            </div>
+          }
         </section>
 
         <section class="sheet-section" aria-labelledby="backgrounds-heading">
@@ -320,7 +286,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           </div>
           <div class="list-card">
             @if (character().backgrounds.length) {
-              @for (background of character().backgrounds; track background.name) {
+              @for (background of character().backgrounds; track $index) {
                 <div class="rated-row">
                   <span>{{ background.name }}</span>
                   <span class="item-rating">×{{ background.rating }}</span>
@@ -333,7 +299,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           <div class="sub-list">
             <h3>Influences</h3>
             @if (character().influences.length) {
-              @for (influence of character().influences; track influence.name) {
+              @for (influence of character().influences; track $index) {
                 <div class="rated-row">
                   <span>{{ influence.name }}</span>
                   <span class="item-rating">×{{ influence.rating }}</span>
@@ -357,7 +323,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           <section class="list-card">
             <h3>Merits</h3>
             @if (character().merits.length) {
-              @for (merit of character().merits; track merit.name) {
+              @for (merit of character().merits; track $index) {
                 <div class="rated-row">
                   <span>{{ merit.name }}</span>
                   <span class="item-rating">×{{ merit.rating }}</span>
@@ -370,7 +336,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           <section class="list-card">
             <h3>Flaws</h3>
             @if (character().flaws.length) {
-              @for (flaw of character().flaws; track flaw.name) {
+              @for (flaw of character().flaws; track $index) {
                 <div class="rated-row">
                   <span>{{ flaw.name }}</span>
                   <span class="item-rating">×{{ flaw.rating }}</span>
@@ -386,16 +352,20 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
               *ngTemplateOutlet="textList; context: { $implicit: character().derangements }"
             />
           </section>
-          <section class="list-card">
-            <h3>Blood bonds / Vinculum</h3>
-            <ng-container
-              *ngTemplateOutlet="textList; context: { $implicit: character().bloodBonds }"
-            />
-          </section>
-          <section class="list-card">
-            <h3>Boons</h3>
-            <ng-container *ngTemplateOutlet="textList; context: { $implicit: character().boons }" />
-          </section>
+          @if (character().labels.bonds; as bondsLabel) {
+            <section class="list-card">
+              <h3>{{ bondsLabel }}</h3>
+              <ng-container
+                *ngTemplateOutlet="textList; context: { $implicit: character().bloodBonds }"
+              />
+            </section>
+          }
+          @if (character().labels.boons; as boonsLabel) {
+            <section class="list-card">
+              <h3>{{ boonsLabel }}</h3>
+              <ng-container *ngTemplateOutlet="textList; context: { $implicit: character().boons }" />
+            </section>
+          }
           <section class="list-card">
             <h3>Equipment</h3>
             <ng-container
@@ -405,7 +375,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
           <section class="list-card">
             <h3>Health levels</h3>
             @if (character().healthLevels.length) {
-              @for (level of character().healthLevels; track level.name) {
+              @for (level of character().healthLevels; track $index) {
                 <div class="rated-row">
                   <span>{{ level.name }}</span>
                   <span class="item-rating">×{{ level.rating }}</span>
@@ -425,7 +395,7 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
         <ng-template #textList let-items>
           @if (items.length) {
             <ul class="plain-list">
-              @for (item of items; track item) {
+              @for (item of items; track $index) {
                 <li>{{ item }}</li>
               }
             </ul>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CharacterSheet } from '../models/character-sheet';
+import { CharacterSheet, VAMPIRE_LABELS } from '../models/character-sheet';
 
 export const DEMO_CHARACTERS: readonly CharacterSheet[] = [
   {
@@ -25,28 +25,31 @@ export const DEMO_CHARACTERS: readonly CharacterSheet[] = [
         { date: 'October 11, 2026', change: '+5', reason: 'Story attendance' },
       ],
     },
-    identity: {
-      clan: 'Greybrook',
-      generation: '11th',
-      sect: 'Harbor Council',
-      title: 'Night Warden',
-      nature: 'Caretaker',
-      demeanor: 'Pragmatist',
-      coterie: 'Tidewatch',
-      sire: 'Aurelia Voss',
+    identity: [
+      { label: 'Clan', value: 'Greybrook' },
+      { label: 'Generation', value: '11th' },
+      { label: 'Sect', value: 'Harbor Council' },
+      { label: 'Title', value: 'Night Warden' },
+      { label: 'Nature', value: 'Caretaker' },
+      { label: 'Demeanor', value: 'Pragmatist' },
+      { label: 'Coterie', value: 'Tidewatch' },
+      { label: 'Sire', value: 'Aurelia Voss' },
+    ],
+    tracks: [
+      { label: 'Blood', current: 8, maximum: 15 },
+      { label: 'Willpower', current: 6, maximum: 10 },
+      { label: 'Morality traits', current: 6, maximum: 10 },
+    ],
+    morality: {
+      path: 'Humanity',
+      aura: '+0',
+      virtues: [
+        { label: 'Self-control / Instinct', value: '4' },
+        { label: 'Conscience / Conviction', value: '3' },
+        { label: 'Courage', value: '4' },
+      ],
     },
-    tracks: {
-      blood: { current: 8, maximum: 15 },
-      willpower: { current: 6, maximum: 10 },
-      morality: {
-        path: 'Humanity',
-        aura: '+0',
-        traits: { current: 6, maximum: 10 },
-        selfControl: 4,
-        conscience: 3,
-        courage: 4,
-      },
-    },
+    labels: VAMPIRE_LABELS,
     traits: {
       positive: {
         physical: [

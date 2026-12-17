@@ -9,7 +9,14 @@ export interface TraitGroups {
   mental: RatedItem[];
 }
 
+export interface LabeledValue {
+  label: string;
+  value: string;
+}
+
+/** A rating with a current and a maximum value, such as Blood or Rage. */
 export interface CharacterTrack {
+  label: string;
   current: number;
   maximum: number;
 }
@@ -26,6 +33,18 @@ export interface ExperienceEntry {
   date: string;
   change: string;
   reason: string;
+}
+
+/**
+ * Section headings that differ between character types, for example
+ * Disciplines for vampires and Gifts for werewolves. A null heading hides
+ * the section for types that do not have it.
+ */
+export interface SheetLabels {
+  powers: string;
+  rituals: string | null;
+  bonds: string | null;
+  boons: string | null;
 }
 
 export interface CharacterSheet {
@@ -47,28 +66,17 @@ export interface CharacterSheet {
     earned: number;
     history: ExperienceEntry[];
   };
-  identity: {
-    clan: string;
-    generation: string;
-    sect: string;
-    title: string;
-    nature: string;
-    demeanor: string;
-    coterie: string;
-    sire: string;
-  };
-  tracks: {
-    blood: CharacterTrack;
-    willpower: CharacterTrack;
-    morality: {
-      path: string;
-      aura: string;
-      traits: CharacterTrack;
-      selfControl: number;
-      conscience: number;
-      courage: number;
-    };
-  };
+  /** Type-specific identity fields, in display order (Clan, Tribe, Tradition...). */
+  identity: LabeledValue[];
+  /** Type-specific ratings shown as tracks (Blood, Willpower, Rage...). */
+  tracks: CharacterTrack[];
+  /** Morality path and virtues, for the types that have them. */
+  morality: {
+    path: string;
+    aura: string;
+    virtues: LabeledValue[];
+  } | null;
+  labels: SheetLabels;
   traits: {
     positive: TraitGroups;
     negative: TraitGroups;
@@ -90,3 +98,11 @@ export interface CharacterSheet {
   healthLevels: RatedItem[];
   notes: string;
 }
+
+/** Section headings for vampire sheets. */
+export const VAMPIRE_LABELS: SheetLabels = {
+  powers: 'Disciplines',
+  rituals: 'Rituals',
+  bonds: 'Blood bonds / Vinculum',
+  boons: 'Boons',
+};
