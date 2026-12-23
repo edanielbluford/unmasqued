@@ -10,12 +10,15 @@
     "start:dev": "nest start --watch --exec \"node --env-file-if-exists=../../.env\"",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "nest build && node --env-file-if-exists=../../.env dist/database/migrate-cli.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.7.2",
     "@nestjs/core": "^12.7.2",
     "@nestjs/platform-express": "^12.7.2",
+    "kysely": "^0.29.10",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "~7.8.0",
     "zod": "^4.6.7"
@@ -26,6 +29,7 @@
     "@nestjs/testing": "^12.7.2",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
     "supertest": "^7.3.2",
     "typescript": "~6.0.2",
