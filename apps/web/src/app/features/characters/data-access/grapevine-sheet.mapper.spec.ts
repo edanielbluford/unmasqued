@@ -15,7 +15,7 @@ describe('toCharacterSheet', () => {
     const vampire = characterFromXml(`
       <vampire name="Luther" nature="Pedagogue" demeanor="Loner" clan="Ravnos" sect="Anarch"
                sire="Gideon" generation="10" blood="13" tempblood="9" willpower="4" conscience="2"
-               selfcontrol="5" courage="3" path="Humanity" pathtraits="3" player="Bill"
+               selfcontrol="5" courage="3" path="Humanity" pathtraits="3" temppathtraits="2" player="Bill"
                status="Active" startdate="2/25/2008" lastmodified="9/27/2009 4:40:32 PM">
         <experience unspent="2" earned="49">
           <entry date="2/28/2008" change="4" type="4" reason="Purchased Disease Carrier." earned="0" unspent="4"/>
@@ -53,8 +53,9 @@ describe('toCharacterSheet', () => {
     expect(sheet.tracks).toEqual([
       { label: 'Blood', current: 9, maximum: 13 },
       { label: 'Willpower', current: 4, maximum: 4 },
-      { label: 'Humanity traits', current: 3, maximum: 3 },
     ]);
+    expect(sheet.morality?.path).toBe('Humanity');
+    expect(sheet.morality?.rating).toEqual({ current: 2, maximum: 3 });
     expect(sheet.morality?.virtues).toContainEqual({ label: 'Self-control / Instinct', value: '5' });
     expect(sheet.traits.positive.physical).toEqual([{ name: 'Quick', rating: 4 }]);
     expect(sheet.traits.negative.social).toEqual([{ name: 'Untrustworthy', rating: 2 }]);
@@ -116,6 +117,24 @@ describe('toCharacterSheet', () => {
     expect(sheet.rituals).toEqual(['Rite of Cleansing']);
     expect(sheet.miscellaneousTraits).toEqual(['Honor: Loyal ×2']);
     expect(sheet.dates.starting).toBe('—');
+  });
+
+  it('shows a mortal’s Humanity as the morality rating', () => {
+    const mortal = characterFromXml(`<mortal name="Robin" humanity="7" temphumanity="6" conscience="3"/>`);
+
+    const sheet = toCharacterSheet(mortal, 'imported-robin', PRINTED);
+
+    expect(sheet.morality).toMatchObject({ path: 'Humanity', rating: { current: 6, maximum: 7 } });
+    expect(sheet.tracks.map((t) => t.label)).not.toContain('Humanity');
+  });
+
+  it('names a vampire’s path “Morality” when the file leaves it blank', () => {
+    const vampire = characterFromXml(`<vampire name="Nameless" pathtraits="4"/>`);
+
+    expect(toCharacterSheet(vampire, 'imported-nameless', PRINTED).morality).toMatchObject({
+      path: 'Morality',
+      rating: { current: 4, maximum: 4 },
+    });
   });
 
   it('maps every Grapevine character type without errors', () => {

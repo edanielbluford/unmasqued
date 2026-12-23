@@ -70,9 +70,11 @@ export interface CharacterSheet {
   identity: LabeledValue[];
   /** Type-specific ratings shown as tracks (Blood, Willpower, Rage...). */
   tracks: CharacterTrack[];
-  /** Morality path and virtues, for the types that have them. */
+  /** Morality path, its rating, and virtues, for the types that have them. */
   morality: {
     path: string;
+    /** The path's rating (Humanity 3 of 5, for example); null when the type has none. */
+    rating: { current: number; maximum: number } | null;
     aura: string;
     virtues: LabeledValue[];
   } | null;

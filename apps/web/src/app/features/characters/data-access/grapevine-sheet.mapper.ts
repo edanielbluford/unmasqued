@@ -44,6 +44,9 @@ const track = (label: string, temper: Temper): CharacterTrack => ({
   maximum: temper.permanent,
 });
 
+/** A morality path's rating, shown like a track: current (temporary) of permanent. */
+const pathRating = (temper: Temper) => ({ current: temper.temporary, maximum: temper.permanent });
+
 /** A trait's count, which Grapevine stores as text. Non-numeric counts read as 1. */
 function rating(value: string): number {
   const parsed = Number.parseFloat(value);
@@ -173,9 +176,10 @@ function typeView(c: Character): TypeView {
           field('Coterie', c.coterie),
           field('Sire', c.sire),
         ],
-        tracks: [track('Blood', c.blood), track('Willpower', c.willpower), track(`${c.path || 'Morality'} traits`, c.pathTraits)],
+        tracks: [track('Blood', c.blood), track('Willpower', c.willpower)],
         morality: {
-          path: c.path,
+          path: c.path || 'Morality',
+          rating: pathRating(c.pathTraits),
           aura: [c.aura, c.auraBonus].filter(Boolean).join(' '),
           virtues: [
             field('Conscience / Conviction', c.conscience.permanent),
@@ -327,12 +331,12 @@ function typeView(c: Character): TypeView {
         ],
         tracks: [
           track('Willpower', c.willpower),
-          track('Humanity', c.humanity),
           track('Blood', c.blood),
           track('True Faith', c.trueFaith),
         ],
         morality: {
           path: 'Humanity',
+          rating: pathRating(c.humanity),
           aura: '',
           virtues: [
             field('Conscience', c.conscience.permanent),
@@ -432,6 +436,7 @@ function typeView(c: Character): TypeView {
         tracks: [track('Torment', c.torment), track('Faith', c.faith), track('Willpower', c.willpower)],
         morality: {
           path: '',
+          rating: null,
           aura: '',
           virtues: [
             field('Conscience', c.conscience.permanent),

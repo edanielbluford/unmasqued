@@ -98,6 +98,18 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
                 <div class="morality-path">
                   <span class="track-label">Morality path</span>
                   <strong>{{ morality.path }}</strong>
+                  @if (morality.rating; as rating) {
+                    <span class="track-value morality-rating"
+                      >{{ rating.current }}<span> / {{ rating.maximum }}</span></span
+                    >
+                    <span class="track-dots" [attr.aria-label]="rating.current + ' of ' + rating.maximum">
+                      @for (dot of trackDots; track dot) {
+                        @if (dot <= rating.maximum) {
+                          <span class="dot" [class.filled]="dot <= rating.current"></span>
+                        }
+                      }
+                    </span>
+                  }
                   @if (morality.aura) {
                     <span class="aura">Aura {{ morality.aura }}</span>
                   }

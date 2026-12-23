@@ -38,10 +38,10 @@ export const DEMO_CHARACTERS: readonly CharacterSheet[] = [
     tracks: [
       { label: 'Blood', current: 8, maximum: 15 },
       { label: 'Willpower', current: 6, maximum: 10 },
-      { label: 'Morality traits', current: 6, maximum: 10 },
     ],
     morality: {
       path: 'Humanity',
+      rating: { current: 6, maximum: 10 },
       aura: '+0',
       virtues: [
         { label: 'Self-control / Instinct', value: '4' },

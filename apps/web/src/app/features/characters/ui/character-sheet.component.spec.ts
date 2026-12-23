@@ -40,4 +40,19 @@ describe('CharacterSheetComponent', () => {
     expect(sheet.querySelector('[aria-label="3 trait dots"]')).not.toBeNull();
     expect(sheet.querySelector('[aria-label="8 of 15"]')).not.toBeNull();
   });
+
+  it('shows the morality path with its rating', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CharacterSheetComponent],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(CharacterSheetComponent);
+    fixture.componentRef.setInput('character', DEMO_CHARACTERS[0]);
+    await fixture.whenStable();
+
+    const card = (fixture.nativeElement as HTMLElement).querySelector('[aria-label="Morality path"]');
+    expect(card?.querySelector('strong')?.textContent).toBe('Humanity');
+    expect(card?.querySelector('.morality-rating')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('6 / 10');
+    expect(card?.querySelector('[aria-label="6 of 10"]')?.querySelectorAll('.dot.filled')).toHaveLength(6);
+  });
 });
