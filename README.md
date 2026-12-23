@@ -44,11 +44,12 @@ The project currently contains:
   character type. Imported data is kept only in the open tab: nothing is
   uploaded or saved.
 
-- An API skeleton (`apps/api`, NestJS) with a health route, and Docker
-  Compose services for Postgres and a local mail catcher.
+- An API (`apps/api`, NestJS) with a health route, the Postgres schema for
+  users, games, memberships and imported Grapevine data, and Docker Compose
+  services for Postgres and a local mail catcher.
 
-Authentication, authorization, persistent game data, the database schema,
-Grapevine export, and offline synchronization have not been implemented. The
+Sign-in, authorization, saving imported games, Grapevine export, and offline
+synchronization have not been implemented. The
 next steps are described in
 [plan 001](./docs/plans/001-api-games-and-membership.md).
 
@@ -61,7 +62,7 @@ The repository is a set of npm workspaces: `libs/*`, `apps/api` and `apps/web`.
 - `libs/legacy-import/` - Grapevine file reader; see its [README](./libs/legacy-import/README.md).
 - `libs/api-contracts/` - planned shared API types and contracts.
 - `libs/domain/` - planned server-side game rules and domain model.
-- `db/migrations/` - planned database migrations.
+- `db/migrations/` - the database schema as SQL migrations; see its [README](./db/migrations/README.md).
 - `docs/plans/` - design plans for upcoming work.
 - `tests/fixtures/` - test data; `grapevine/` holds real Grapevine files used by the importer tests.
 - `infra/` - Docker Compose for local Postgres and Mailpit.
@@ -81,28 +82,27 @@ Start the web app:
 npm run dev:web
 ```
 
-It is served at `http://localhost:4200`. To also run the API, start it in a
-second terminal; the web app's dev server proxies `/api` to it:
+It is served at `http://localhost:4200`.
+
+The API needs Postgres, which runs in Docker along with Mailpit, a local mail
+catcher. Start them and create the tables, then start the API in a second
+terminal; the web app's dev server proxies `/api` to it:
 
 ```powershell
+npm run infra:up     # Postgres on 127.0.0.1:5432, Mailpit at http://localhost:8025
+npm run db:migrate
 npm run dev:api
 ```
 
 The API is served at `http://127.0.0.1:3000/api`. To override its settings,
-copy `.env.example` to `.env`.
-
-The local Postgres and Mailpit services need Docker. Nothing uses them yet;
-the database arrives in step 2 of plan 001.
-
-```powershell
-npm run infra:up    # Postgres on 127.0.0.1:5432, Mailpit at http://localhost:8025
-npm run infra:down
-```
+copy `.env.example` to `.env`. Stop the services with `npm run infra:down`;
+the database is kept in a Docker volume.
 
 ## Check changes
 
 These run for every package, and CI runs the same commands on each pull
-request:
+request. The API tests need the local Postgres (`npm run infra:up`); they
+create and drop their own databases and never touch the development one.
 
 ```powershell
 npm run lint
