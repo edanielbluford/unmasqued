@@ -54,5 +54,9 @@ describe('CharacterSheetComponent', () => {
     expect(card?.querySelector('strong')?.textContent).toBe('Humanity');
     expect(card?.querySelector('.morality-rating')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('6 / 10');
     expect(card?.querySelector('[aria-label="6 of 10"]')?.querySelectorAll('.dot.filled')).toHaveLength(6);
+    // Virtues are rated out of five: Self-control 4 shows four filled dots of five.
+    const virtueDots = card?.querySelector('.virtues [aria-label="4 of 5"]');
+    expect(virtueDots?.querySelectorAll('.dot')).toHaveLength(5);
+    expect(virtueDots?.querySelectorAll('.dot.filled')).toHaveLength(4);
   });
 });

@@ -59,16 +59,14 @@ h1 {
 }
 
 .record-details dt,
-.identity-grid dt,
-.virtues dt {
+.identity-grid dt {
   margin-bottom: 0.3rem;
   color: var(--muted);
   font-size: 0.68rem;
 }
 
 .record-details dd,
-.identity-grid dd,
-.virtues dd {
+.identity-grid dd {
   margin: 0;
   font-weight: 650;
 }
@@ -177,23 +175,62 @@ h2 {
 .morality-card {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  align-items: center;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.25rem 2rem;
+  padding: 1.25rem;
   background: #faf9f6;
 }
 
-.morality-path {
+.morality-path,
+.virtues div {
   display: grid;
-  justify-items: start;
-  gap: 0.4rem;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.path-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-size: 1.1rem;
 }
 
 .virtues {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
+  align-self: start;
+  gap: 1rem;
   margin: 0;
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
+}
+
+/* Labels take the spare height, so numbers line up when a label wraps. */
+.virtues div {
+  grid-template-rows: 1fr auto auto;
+}
+
+.virtues dt {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.virtues dd {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .morality-card {
+    grid-template-columns: 1fr;
+  }
+
+  .virtues {
+    padding: 1.25rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 
 .trait-grid {

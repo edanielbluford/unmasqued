@@ -97,11 +97,15 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
               @if (morality.path) {
                 <div class="morality-path">
                   <span class="track-label">Morality path</span>
-                  <strong>{{ morality.path }}</strong>
+                  <div class="path-heading">
+                    <strong>{{ morality.path }}</strong>
+                    @if (morality.rating; as rating) {
+                      <span class="track-value morality-rating"
+                        >{{ rating.current }}<span> / {{ rating.maximum }}</span></span
+                      >
+                    }
+                  </div>
                   @if (morality.rating; as rating) {
-                    <span class="track-value morality-rating"
-                      >{{ rating.current }}<span> / {{ rating.maximum }}</span></span
-                    >
                     <span class="track-dots" [attr.aria-label]="rating.current + ' of ' + rating.maximum">
                       @for (dot of trackDots; track dot) {
                         @if (dot <= rating.maximum) {
@@ -119,7 +123,15 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
                 @for (virtue of morality.virtues; track $index) {
                   <div>
                     <dt>{{ virtue.label }}</dt>
-                    <dd>{{ virtue.value }}</dd>
+                    <dd class="track-value">{{ virtue.value }}</dd>
+                    @let virtueRating = asRating(virtue.value);
+                    @if (virtueRating !== null) {
+                      <span class="track-dots" [attr.aria-label]="virtueRating + ' of ' + virtueDots(virtueRating).length">
+                        @for (dot of virtueDots(virtueRating); track dot) {
+                          <span class="dot" [class.filled]="dot <= virtueRating"></span>
+                        }
+                      </span>
+                    }
                   </div>
                 }
               </dl>
@@ -474,5 +486,16 @@ export class CharacterSheetComponent {
 
   protected totalGroups(groups: TraitGroups): number {
     return this.total(groups.physical) + this.total(groups.social) + this.total(groups.mental);
+  }
+
+  /** A virtue's value as a number, or null when it isn't one. */
+  protected asRating(value: string): number | null {
+    const rating = Number(value);
+    return value.trim() !== '' && Number.isFinite(rating) ? rating : null;
+  }
+
+  /** Virtues are rated out of 5; higher ratings get more dots. */
+  protected virtueDots(rating: number): number[] {
+    return Array.from({ length: Math.min(15, Math.max(5, Math.ceil(rating))) }, (_, index) => index + 1);
   }
 }
