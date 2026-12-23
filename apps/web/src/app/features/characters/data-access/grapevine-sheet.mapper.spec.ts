@@ -55,7 +55,7 @@ describe('toCharacterSheet', () => {
       { label: 'Willpower', current: 4, maximum: 4 },
     ]);
     expect(sheet.morality?.path).toBe('Humanity');
-    expect(sheet.morality?.rating).toEqual({ current: 2, maximum: 3 });
+    expect(sheet.morality?.rating).toEqual({ current: 2, maximum: 10, permanent: 3 });
     expect(sheet.morality?.virtues).toContainEqual({ label: 'Self-control / Instinct', value: '5' });
     expect(sheet.traits.positive.physical).toEqual([{ name: 'Quick', rating: 4 }]);
     expect(sheet.traits.negative.social).toEqual([{ name: 'Untrustworthy', rating: 2 }]);
@@ -124,7 +124,7 @@ describe('toCharacterSheet', () => {
 
     const sheet = toCharacterSheet(mortal, 'imported-robin', PRINTED);
 
-    expect(sheet.morality).toMatchObject({ path: 'Humanity', rating: { current: 6, maximum: 7 } });
+    expect(sheet.morality).toMatchObject({ path: 'Humanity', rating: { current: 6, maximum: 10, permanent: 7 } });
     expect(sheet.tracks.map((t) => t.label)).not.toContain('Humanity');
   });
 
@@ -133,7 +133,17 @@ describe('toCharacterSheet', () => {
 
     expect(toCharacterSheet(vampire, 'imported-nameless', PRINTED).morality).toMatchObject({
       path: 'Morality',
-      rating: { current: 4, maximum: 4 },
+      rating: { current: 4, maximum: 10, permanent: 4 },
+    });
+  });
+
+  it('widens the morality scale for a rating above 10 rather than overflowing it', () => {
+    const vampire = characterFromXml(`<vampire name="Saint" path="Humanity" pathtraits="12"/>`);
+
+    expect(toCharacterSheet(vampire, 'imported-saint', PRINTED).morality?.rating).toEqual({
+      current: 12,
+      maximum: 12,
+      permanent: 12,
     });
   });
 

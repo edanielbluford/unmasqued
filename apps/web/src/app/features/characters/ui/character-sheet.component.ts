@@ -113,6 +113,9 @@ import type { CharacterSheet, RatedItem, TraitGroups } from '../models/character
                         }
                       }
                     </span>
+                    @if (rating.permanent !== rating.current) {
+                      <span class="aura">Permanent {{ rating.permanent }}</span>
+                    }
                   }
                   @if (morality.aura) {
                     <span class="aura">Aura {{ morality.aura }}</span>

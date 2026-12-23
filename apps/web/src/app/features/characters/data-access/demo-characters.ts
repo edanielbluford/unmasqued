@@ -41,7 +41,7 @@ export const DEMO_CHARACTERS: readonly CharacterSheet[] = [
     ],
     morality: {
       path: 'Humanity',
-      rating: { current: 6, maximum: 10 },
+      rating: { current: 6, maximum: 10, permanent: 6 },
       aura: '+0',
       virtues: [
         { label: 'Self-control / Instinct', value: '4' },

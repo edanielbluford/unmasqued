@@ -73,8 +73,12 @@ export interface CharacterSheet {
   /** Morality path, its rating, and virtues, for the types that have them. */
   morality: {
     path: string;
-    /** The path's rating (Humanity 3 of 5, for example); null when the type has none. */
-    rating: { current: number; maximum: number } | null;
+    /**
+     * The path's rating on its 10-point scale (Humanity 6 of 10, for example);
+     * null when the type has none. `permanent` is shown when it differs from
+     * the current rating.
+     */
+    rating: { current: number; maximum: number; permanent: number } | null;
     aura: string;
     virtues: LabeledValue[];
   } | null;

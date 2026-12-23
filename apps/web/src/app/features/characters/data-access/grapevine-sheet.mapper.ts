@@ -44,8 +44,15 @@ const track = (label: string, temper: Temper): CharacterTrack => ({
   maximum: temper.permanent,
 });
 
-/** A morality path's rating, shown like a track: current (temporary) of permanent. */
-const pathRating = (temper: Temper) => ({ current: temper.temporary, maximum: temper.permanent });
+/** Morality paths are rated out of 10; the scale grows if a file has a higher rating. */
+const PATH_SCALE = 10;
+
+/** A morality path's current (temporary) rating on its 10-point scale. */
+const pathRating = (temper: Temper) => ({
+  current: temper.temporary,
+  maximum: Math.max(PATH_SCALE, temper.permanent, temper.temporary),
+  permanent: temper.permanent,
+});
 
 /** A trait's count, which Grapevine stores as text. Non-numeric counts read as 1. */
 function rating(value: string): number {
