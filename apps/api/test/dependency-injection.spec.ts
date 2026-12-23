@@ -4,7 +4,9 @@ import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { APP_CONFIG, type AppConfig } from '../src/config/app-config.js';
-import { TEST_CONFIG } from './create-test-app.js';
+import { testConfig } from './create-test-app.js';
+
+const TEST_CONFIG = testConfig('postgres://unused@127.0.0.1:1/unused');
 
 @Injectable()
 class Clock {
