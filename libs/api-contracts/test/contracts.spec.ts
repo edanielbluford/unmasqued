@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loginLinkRequestSchema, loginRequestSchema } from '../src/index.js';
+import { createGameFieldsSchema, loginLinkRequestSchema, loginRequestSchema } from '../src/index.js';
 
 describe('loginLinkRequestSchema', () => {
   it('trims and lowercases the address', () => {
@@ -33,4 +33,14 @@ describe('loginRequestSchema', () => {
       expect(loginRequestSchema.safeParse({ token }).success).toBe(false);
     },
   );
+});
+
+describe('createGameFieldsSchema', () => {
+  it('trims the title', () => {
+    expect(createGameFieldsSchema.parse({ title: '  Sable Harbor ' })).toEqual({ title: 'Sable Harbor' });
+  });
+
+  it.each([undefined, '', '   ', 'x'.repeat(201)])('rejects %j', (title) => {
+    expect(createGameFieldsSchema.safeParse({ title }).success).toBe(false);
+  });
 });
