@@ -125,9 +125,15 @@ components when they have useful independent states to review.
 
 The initial browser slice is implemented with synthetic demo data:
 
-- The root route opens the Sable Harbor demo character list.
-- The list links to read-only character sheets at
-  `/games/:gameId/characters/:characterId`.
+- `/sign-in` emails a sign-in link; `/sign-in/complete` is where the link
+  lands, and signs in when the person clicks Continue (mail scanners that open
+  links can't spend the one-time link that way). `AuthService` in
+  `core/auth` asks `GET /api/me` who is signed in, and `requireSignIn` sends
+  signed-out visitors to `/sign-in`, then back where they were.
+- The root route lists the signed-in user's games.
+- `/demo/characters` is the Sable Harbor demo character list, open without an
+  account. It links to read-only character sheets at
+  `/demo/characters/:characterId`.
 - The read-only sheet groups identity, tracks and morality, named positive and
   negative traits by category, abilities, powers by discipline, and the other
   sections represented in legacy Grapevine sheets.
@@ -141,10 +147,9 @@ The initial browser slice is implemented with synthetic demo data:
   sheets use labels for the character type, for example Tribe, Rage and Gifts
   for werewolves. Imported characters live only in memory for the tab.
 
-This is a UI prototype only. The demo data service is not authentication,
-authorization, or persistent storage; no API or database is connected. The
-next product step is to agree on the real player and administrator access
-rules, then replace the demo data with an authorized API read flow.
+The character pages still show demo data and imports held in the tab; plan
+001 steps 4 and 5 move them onto the API. API calls in tests are stubbed with
+`HttpTestingController`; `core/auth/testing.ts` has a sample signed-in user.
 
 ## Validation
 

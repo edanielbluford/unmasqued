@@ -5,11 +5,36 @@ source of game data and permissions; the web app only displays what it is
 allowed to see. The plan for what it will do is in
 [plan 001](../../docs/plans/001-api-games-and-membership.md).
 
-So far it serves one route:
+So far it serves these routes. Request and response types are in
+[`@unmasqued/api-contracts`](../../libs/api-contracts/README.md).
 
 | Route | Response |
 | --- | --- |
 | `GET /api/health` | `200 {"status":"ok","database":"ok"}`, or `503 {"status":"error","database":"unavailable"}` when Postgres can't be reached; the reason is logged, not returned |
+| `POST /api/auth/login-link` `{ email }` | `204`, and emails a sign-in link to `WEB_ORIGIN/sign-in/complete#token=…`. The same for every address, with or without an account. `429` when rate limited, `503` if the mail server refuses |
+| `POST /api/auth/login` `{ token }` | `200` with the user and their games, and sets the session cookie; creates the account on first sign-in. `400 invalid_login_token` for a used, expired or unknown link |
+| `POST /api/auth/logout` | `204`; ends the session and clears the cookie |
+| `GET /api/me` | `200` with the user and their games, or `401` without a valid session |
+
+Errors have the body `{ statusCode, code?, message, issues? }`.
+
+### Sign-in and sessions
+
+- **Links:** a sign-in link carries a 256-bit random token. It works once and
+  expires after 15 minutes, and using it cancels the address's other unused
+  links. The database stores only a SHA-256 hash of each token.
+- **Sessions:** the session cookie `unmasqued_session` is `HttpOnly`,
+  `Secure`, `SameSite=Lax` and limited to `/api`. Sessions last 30 days from
+  the last use, and are also stored only as hashes.
+- **Rate limits:** each address can be sent 5 links per 15 minutes, counted
+  in the database. Each IP address can make 20 link requests and 30 sign-in
+  attempts per 15 minutes. The per-IP counts are kept in memory, so they are
+  per process. Behind a proxy, Express's `trust proxy` setting will need
+  configuring so the real client address is used.
+- **CSRF:** besides `SameSite=Lax`, every `POST`, `PUT`, `PATCH` and `DELETE`
+  must come from `WEB_ORIGIN`. A request whose `Origin` names another site gets
+  `403 forbidden_origin`.
+- **Logs:** sign-in failures are logged without email addresses or tokens.
 
 ## Run
 
@@ -42,9 +67,12 @@ start one.
 | `API_HOST` | `127.0.0.1` | Address to listen on; use `0.0.0.0` in a container |
 | `API_PORT` | `3000` | Port to listen on |
 | `DATABASE_URL` | the Docker Compose database; **required** in production | `postgres://user:password@host:port/database` |
+| `WEB_ORIGIN` | `http://localhost:4200`; **required** in production, where it must be `https` | Where the web app is served. Sign-in links point here, and changes from other origins are refused |
+| `SMTP_URL` | Mailpit, `smtp://127.0.0.1:1025`; **required** in production | Mail server for sign-in emails, such as `smtps://user:password@smtp.example:465` |
+| `MAIL_FROM` | `Unmasqued <no-reply@unmasqued.localhost>` | The From header of emails |
 
 An invalid value stops the API with a message naming the variable. Values are
-never printed, because `DATABASE_URL` holds a password.
+never printed, because `DATABASE_URL` and `SMTP_URL` hold passwords.
 
 ## Database
 
@@ -61,11 +89,15 @@ src/
   main.ts            starts the server
   configure-app.ts   /api prefix and headers, shared with the tests
   app.module.ts      the root module; receives the validated settings
+  auth/              sign-in links, sessions, the session guard and GET /api/me
   config/            environment variable validation
   database/          connection pool, table types, migration runner and its CLI
   health/            GET /api/health
+  http/              the Origin check, request validation, error bodies, rate limiter
+  mail/              the Mailer interface and its SMTP implementation
 test/
-  create-test-app.ts boots the whole app in memory for tests
+  create-test-app.ts boots the whole app in memory for tests, capturing email
+  auth.spec.ts       sign-in, sessions, rate limits and the Origin check
   database/          test database setup, and schema and migration tests
 ```
 
@@ -87,6 +119,7 @@ database. Databases left behind by an interrupted run all start with
 `unmasqued_test_` and are removed at the start of the next run.
 
 Tests use Vitest and Supertest against the full application, configured the
-same way as `main.ts`. `test/dependency-injection.spec.ts` checks that the test
+same way as `main.ts`. Email goes to an in-memory `CapturingMailer` instead
+of SMTP, so the tests don't need Mailpit; get it with `app.get(MAILER)`. `test/dependency-injection.spec.ts` checks that the test
 runner emits the decorator metadata Nest needs for constructor injection; if
 it fails after a tooling upgrade, other tests will fail in confusing ways.

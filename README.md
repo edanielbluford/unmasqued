@@ -44,12 +44,15 @@ The project currently contains:
   character type. Imported data is kept only in the open tab: nothing is
   uploaded or saved.
 
-- An API (`apps/api`, NestJS) with a health route, the Postgres schema for
-  users, games, memberships and imported Grapevine data, and Docker Compose
-  services for Postgres and a local mail catcher.
+- An API (`apps/api`, NestJS) with sign-in by emailed link, server-side
+  sessions, a health route, the Postgres schema for users, games, memberships
+  and imported Grapevine data, and Docker Compose services for Postgres and a
+  local mail catcher.
+- Sign-in pages in the web app. The home page lists the games you belong to;
+  the demo and in-browser import are at `/demo` and need no account.
 
-Sign-in, authorization, saving imported games, Grapevine export, and offline
-synchronization have not been implemented. The
+Creating games on the server, invitations, per-game permissions, Grapevine
+export, and offline synchronization have not been implemented. The
 next steps are described in
 [plan 001](./docs/plans/001-api-games-and-membership.md).
 
@@ -60,7 +63,7 @@ The repository is a set of npm workspaces: `libs/*`, `apps/api` and `apps/web`.
 - `apps/web/` - Angular browser application and Storybook configuration.
 - `apps/api/` - NestJS API; see its [README](./apps/api/README.md).
 - `libs/legacy-import/` - Grapevine file reader; see its [README](./libs/legacy-import/README.md).
-- `libs/api-contracts/` - planned shared API types and contracts.
+- `libs/api-contracts/` - request schemas and response types shared by the API and web app; see its [README](./libs/api-contracts/README.md).
 - `libs/domain/` - planned server-side game rules and domain model.
 - `db/migrations/` - the database schema as SQL migrations; see its [README](./db/migrations/README.md).
 - `docs/plans/` - design plans for upcoming work.
@@ -95,7 +98,12 @@ npm run dev:api
 ```
 
 The API is served at `http://127.0.0.1:3000/api`. To override its settings,
-copy `.env.example` to `.env`. Stop the services with `npm run infra:down`;
+copy `.env.example` to `.env`.
+
+To sign in locally, open `http://localhost:4200`, enter any email address, and
+open the link from the message in Mailpit at `http://localhost:8025`. No real
+email is sent. Without the API running, the demo still works at
+`http://localhost:4200/demo`. Stop the services with `npm run infra:down`;
 the database is kept in a Docker volume.
 
 ## Check changes
