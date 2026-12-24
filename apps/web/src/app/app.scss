@@ -102,6 +102,37 @@
   font-size: 0.66rem;
 }
 
+.profile-copy strong {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sign-out,
+.sign-in {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.sign-out:hover,
+.sign-in:hover {
+  background: #f3efe7;
+}
+
+.sign-out:focus-visible,
+.sign-in:focus-visible {
+  outline: 3px solid #aa8c59;
+  outline-offset: 2px;
+}
+
 main {
   flex: 1;
 }

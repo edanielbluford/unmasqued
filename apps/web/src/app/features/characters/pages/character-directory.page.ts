@@ -113,7 +113,7 @@ type ImportStatus =
     </section>
 
     <ng-template #card let-character>
-      <a class="character-card" [routerLink]="['/games/sable-harbor/characters', character.id]">
+      <a class="character-card" [routerLink]="['/demo/characters', character.id]">
         <span class="character-mark" aria-hidden="true">{{ initials(character.name) }}</span>
         <span class="character-copy">
           <span class="character-name">{{ character.name }}</span>

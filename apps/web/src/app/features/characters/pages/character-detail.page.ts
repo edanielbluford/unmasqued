@@ -11,7 +11,7 @@ import { CharacterSheetComponent } from '../ui/character-sheet.component';
   imports: [CharacterSheetComponent, RouterLink],
   template: `
     <section class="page">
-      <a class="back-link" routerLink="/games/sable-harbor/characters">
+      <a class="back-link" routerLink="/demo/characters">
         <span aria-hidden="true">←</span>
         Back to your characters
       </a>
@@ -27,7 +27,7 @@ import { CharacterSheetComponent } from '../ui/character-sheet.component';
             Grapevine file are not kept after the page is reloaded; import the file again to view
             them.
           </p>
-          <a routerLink="/games/sable-harbor/characters">Return to your characters</a>
+          <a routerLink="/demo/characters">Return to your characters</a>
         </section>
       }
     </section>

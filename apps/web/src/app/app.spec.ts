@@ -5,7 +5,7 @@ import { routes } from './app.routes';
 import { CharacterDirectoryPage } from './features/characters/pages/character-directory.page';
 import { CharacterDetailPage } from './features/characters/pages/character-detail.page';
 
-describe('character routes', () => {
+describe('demo character routes', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [provideRouter(routes)],
@@ -14,7 +14,7 @@ describe('character routes', () => {
 
   it('lists the demo player characters and links to their sheets', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/games/sable-harbor/characters', CharacterDirectoryPage);
+    await harness.navigateByUrl('/demo/characters', CharacterDirectoryPage);
 
     const directoryElement = harness.routeNativeElement;
     expect(directoryElement?.querySelectorAll('.character-card')).toHaveLength(1);
@@ -25,7 +25,7 @@ describe('character routes', () => {
 
   it('imports characters from a Grapevine file and opens their sheets', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/games/sable-harbor/characters', CharacterDirectoryPage);
+    await harness.navigateByUrl('/demo/characters', CharacterDirectoryPage);
     const page = harness.routeNativeElement!;
 
     const input = page.querySelector<HTMLInputElement>('input[type="file"]')!;
@@ -67,7 +67,7 @@ describe('character routes', () => {
 
   it('explains why a file could not be imported', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/games/sable-harbor/characters', CharacterDirectoryPage);
+    await harness.navigateByUrl('/demo/characters', CharacterDirectoryPage);
     const page = harness.routeNativeElement!;
 
     const input = page.querySelector<HTMLInputElement>('input[type="file"]')!;
@@ -89,13 +89,13 @@ describe('character routes', () => {
     const router = TestBed.inject(Router);
 
     await harness.navigateByUrl(
-      '/games/sable-harbor/characters/evelyn-thorne',
+      '/demo/characters/evelyn-thorne',
       CharacterDetailPage,
     );
     expect(harness.routeNativeElement?.textContent).toContain('Evelyn Thorne');
     expect(harness.routeNativeElement?.textContent).toContain('Medicine');
 
-    await router.navigateByUrl('/games/sable-harbor/characters/missing-character');
+    await router.navigateByUrl('/demo/characters/missing-character');
     await harness.fixture.whenStable();
     expect(harness.routeNativeElement?.textContent).toContain("We couldn't find that character.");
   });

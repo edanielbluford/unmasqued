@@ -4,24 +4,35 @@
       <span class="brand-mark" aria-hidden="true">U</span>
       <span>unmasqued</span>
     </a>
-    <div class="game-context">
-      <span class="context-label">CHRONICLE</span>
-      <span class="game-name">Sable Harbor</span>
-    </div>
-    <div class="profile">
-      <span class="profile-avatar" aria-hidden="true">MV</span>
-      <span class="profile-copy">
-        <strong>Mara Vale</strong>
-        <span>Player · demo</span>
-      </span>
-    </div>
+    @if (inDemo()) {
+      <div class="game-context">
+        <span class="context-label">DEMO CHRONICLE</span>
+        <span class="game-name">Sable Harbor</span>
+      </div>
+    }
+    @if (me(); as me) {
+      <div class="profile">
+        <span class="profile-avatar" aria-hidden="true">{{ initials() }}</span>
+        <span class="profile-copy">
+          <strong>{{ me.user.displayName ?? me.user.email }}</strong>
+          <span>Signed in</span>
+        </span>
+        <button class="sign-out" type="button" (click)="signOut()">Sign out</button>
+      </div>
+    } @else if (signedOut() && !onSignInPage()) {
+      <div class="profile">
+        <a class="sign-in" routerLink="/sign-in">Sign in</a>
+      </div>
+    }
   </header>
 
   <main>
     <router-outlet />
   </main>
-  <footer class="demo-notice">
-    <span class="demo-dot" aria-hidden="true"></span>
-    Demo account · Sample data only
-  </footer>
+  @if (inDemo()) {
+    <footer class="demo-notice">
+      <span class="demo-dot" aria-hidden="true"></span>
+      Demo · Sample data only
+    </footer>
+  }
 </div>
