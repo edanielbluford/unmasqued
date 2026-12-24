@@ -15,6 +15,13 @@ So far it serves these routes. Request and response types are in
 | `POST /api/auth/login` `{ token }` | `200` with the user and their games, and sets the session cookie; creates the account on first sign-in. `400 invalid_login_token` for a used, expired or unknown link |
 | `POST /api/auth/logout` | `204`; ends the session and clears the cookie |
 | `GET /api/me` | `200` with the user and their games, or `401` without a valid session |
+| `POST /api/games/imports/preview` (multipart, field `file`) | `200` with the file's kind, suggested title, counts, and any games of yours made from the same file. Stores nothing |
+| `POST /api/games` (multipart, fields `file` and `title`) | `201` with the new game. Creates the game with everything in the file, and makes you its storyteller |
+| `GET /api/games` | `200` with the games you belong to and your role in each |
+| `GET /api/games/:gameId` | `200` with the game, or `404` if it doesn't exist **or you aren't a member**, so its existence isn't revealed |
+
+Every route except health and sign-in needs a session, and answers `401`
+without one.
 
 Errors have the body `{ statusCode, code?, message, issues? }`.
 
@@ -35,6 +42,25 @@ Errors have the body `{ statusCode, code?, message, issues? }`.
   must come from `WEB_ORIGIN`. A request whose `Origin` names another site gets
   `403 forbidden_origin`.
 - **Logs:** sign-in failures are logged without email addresses or tokens.
+
+### Importing Grapevine files
+
+- **Limits:** files up to 50 MB (`413 file_too_large` above that), and 20
+  previews or imports per user per 15 minutes, checked before the upload is
+  read.
+- **Parsing** runs `@unmasqued/legacy-import` in a worker thread with a
+  20-second limit and a 1 GB heap. At most 2 files are parsed at once; more
+  get `503 import_busy` rather than waiting. A file that isn't Grapevine, is
+  damaged or is too slow gets `422 unreadable_file` or `422 import_timed_out`
+  with an explanation.
+- **Creating** a game writes everything in one transaction, so a failure
+  leaves nothing behind: the game, an `imports` row (file name, SHA-256, size
+  and format, but not the file itself), player records, characters linked to
+  their player records by name, experience history, and every other record in
+  `game_records`.
+- **Your own player record:** if a player record has your email address, your
+  storyteller membership is linked to it. Email addresses in the file are
+  never contacted.
 
 ## Run
 
@@ -92,12 +118,15 @@ src/
   auth/              sign-in links, sessions, the session guard and GET /api/me
   config/            environment variable validation
   database/          connection pool, table types, migration runner and its CLI
+  games/             game routes; import/ holds the parser worker and the file-to-rows mapping
   health/            GET /api/health
   http/              the Origin check, request validation, error bodies, rate limiter
   mail/              the Mailer interface and its SMTP implementation
 test/
   create-test-app.ts boots the whole app in memory for tests, capturing email
   auth.spec.ts       sign-in, sessions, rate limits and the Origin check
+  games.spec.ts      previews, imports of every fixture, listing and the 404 rule
+  sign-in.ts         signs a test user in through the real email-link flow
   database/          test database setup, and schema and migration tests
 ```
 

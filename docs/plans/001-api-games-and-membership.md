@@ -1,6 +1,6 @@
 # Plan 001: API, games and membership
 
-Status: in progress (steps 1 to 3 of 7 done) · Depends on: `feature/grapevine-import`
+Status: in progress (steps 1 to 3 of 7 done; step 4's API done, its web flow next) · Depends on: `feature/grapevine-import`
 
 ## Goal
 
@@ -188,7 +188,7 @@ library if the API ever needs to produce sheets itself.
 - [ ] Every game-scoped query takes `gameId` from a membership check, never
       from the request body.
 - [ ] Rate limits on `/auth/login-link` (per email and per IP) and on imports.
-      Sign-in is done (step 3); imports remain.
+      Sign-in (step 3) and imports (step 4, per user) are done.
 - [ ] Login links expire after 15 minutes and work once; invitations expire after 14 days.
       Login links are done (step 3); invitations remain.
 - [x] CSRF: `SameSite=Lax` cookies plus an `Origin` check on mutating requests.

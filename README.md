@@ -48,10 +48,13 @@ The project currently contains:
   sessions, a health route, the Postgres schema for users, games, memberships
   and imported Grapevine data, and Docker Compose services for Postgres and a
   local mail catcher.
+- Server-side import (API only so far): a storyteller can preview a Grapevine
+  file and create a game from it, with every player, character and record
+  saved in Postgres.
 - Sign-in pages in the web app. The home page lists the games you belong to;
   the demo and in-browser import are at `/demo` and need no account.
 
-Creating games on the server, invitations, per-game permissions, Grapevine
+The web flow for creating games, character pages loaded from the API, invitations, per-game permissions, Grapevine
 export, and offline synchronization have not been implemented. The
 next steps are described in
 [plan 001](./docs/plans/001-api-games-and-membership.md).
@@ -67,7 +70,7 @@ The repository is a set of npm workspaces: `libs/*`, `apps/api` and `apps/web`.
 - `libs/domain/` - planned server-side game rules and domain model.
 - `db/migrations/` - the database schema as SQL migrations; see its [README](./db/migrations/README.md).
 - `docs/plans/` - design plans for upcoming work.
-- `tests/fixtures/` - test data; `grapevine/` holds real Grapevine files used by the importer tests.
+- `tests/fixtures/` - test data; `grapevine/` holds real Grapevine files used by the importer and API tests, and `Synthetic Game.gv3`, a made-up game file with players and characters.
 - `infra/` - Docker Compose for local Postgres and Mailpit.
 
 ## Run locally
