@@ -6,8 +6,8 @@ import {
   readGrapevineFile,
   type VampireCharacter,
   type WerewolfCharacter,
-} from '../src';
-import { Vb6BinaryWriter, emptyTail, exchangeHeader } from './vb6-binary-writer';
+} from '../src/index.ts';
+import { Vb6BinaryWriter, emptyTail, exchangeHeader } from './vb6-binary-writer.ts';
 
 const empty = (w: Vb6BinaryWriter, name: string) => w.traitList(name);
 

@@ -10,7 +10,7 @@
  *  - a mismatched closing tag closes the innermost matching open element.
  */
 
-import { GrapevineFormatError } from './binary-reader';
+import { GrapevineFormatError } from './binary-reader.ts';
 
 export interface XmlElement {
   /** Lower-cased element name. */

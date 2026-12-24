@@ -1,7 +1,7 @@
-import { GrapevineFormatError } from './binary-reader';
-import type { GrapevineFile, GrapevineFileKind } from './model';
-import { readBinaryFile } from './read-binary';
-import { readXmlFile } from './read-xml';
+import { GrapevineFormatError } from './binary-reader.ts';
+import type { GrapevineFile, GrapevineFileKind } from './model.ts';
+import { readBinaryFile } from './read-binary.ts';
+import { readXmlFile } from './read-xml.ts';
 
 export type GrapevineFormat =
   | { kind: GrapevineFileKind; encoding: 'binary' }

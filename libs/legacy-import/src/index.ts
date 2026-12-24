@@ -1,10 +1,10 @@
-export { GrapevineFormatError, oleDateToIso } from './binary-reader';
+export { GrapevineFormatError, oleDateToIso } from './binary-reader.ts';
 export {
   detectGrapevineFormat,
   readGrapevineFile,
   type GrapevineFormat,
   type ReadOptions,
-} from './read-grapevine';
-export { parseVbDate } from './vb-values';
-export { MAX_KNOWN_VERSION } from './shared';
-export type * from './model';
+} from './read-grapevine.ts';
+export { parseVbDate } from './vb-values.ts';
+export { MAX_KNOWN_VERSION } from './shared.ts';
+export type * from './model.ts';

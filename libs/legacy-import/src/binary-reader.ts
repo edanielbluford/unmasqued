@@ -12,12 +12,12 @@
  */
 
 export class GrapevineFormatError extends Error {
-  constructor(
-    message: string,
-    readonly offset?: number,
-  ) {
+  readonly offset?: number;
+
+  constructor(message: string, offset?: number) {
     super(offset === undefined ? message : `${message} (at byte ${offset})`);
     this.name = 'GrapevineFormatError';
+    this.offset = offset;
   }
 }
 
@@ -46,8 +46,10 @@ export class BinaryReader {
   private readonly view: DataView;
   private readonly decoder: TextDecoder;
   private position = 0;
+  private readonly bytes: Uint8Array;
 
-  constructor(private readonly bytes: Uint8Array) {
+  constructor(bytes: Uint8Array) {
+    this.bytes = bytes;
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     // VB6 writes strings in the system ANSI code page. Grapevine was used
     // almost entirely on Western-European Windows, i.e. Windows-1252.

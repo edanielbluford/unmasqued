@@ -12,7 +12,7 @@ import type {
   RumorCategory,
   TraitList,
   WraithEthnos,
-} from './model';
+} from './model.ts';
 
 /** Newest data version known; Grapevine 3.0x writes 3. */
 export const MAX_KNOWN_VERSION = 3;

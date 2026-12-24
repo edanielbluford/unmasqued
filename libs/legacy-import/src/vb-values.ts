@@ -3,7 +3,7 @@
  * format follows the Windows locale of the computer that saved the file.
  */
 
-import { oleDateToIso } from './binary-reader';
+import { oleDateToIso } from './binary-reader.ts';
 
 /**
  * Parse a number written by VB6 `CStr`, which uses the Windows locale's

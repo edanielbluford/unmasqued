@@ -9,7 +9,7 @@
  * the VB6 code, including the `version` conditions.
  */
 
-import { BinaryReader, GrapevineFormatError } from './binary-reader';
+import { BinaryReader, GrapevineFormatError } from './binary-reader.ts';
 import {
   CAUSE_EFFECT_KINDS,
   ETHNOS,
@@ -20,8 +20,8 @@ import {
   MAX_KNOWN_VERSION,
   atLeast,
   inferTraitMaxes,
-} from './shared';
-import { parseVbDate } from './vb-values';
+} from './shared.ts';
+import { parseVbDate } from './vb-values.ts';
 import type {
   Action,
   AprSettings,
@@ -57,7 +57,7 @@ import type {
   VariousCharacter,
   WerewolfCharacter,
   WraithCharacter,
-} from './model';
+} from './model.ts';
 
 // ---------------------------------------------------------------------------
 // Shared building blocks

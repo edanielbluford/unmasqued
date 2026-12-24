@@ -9,8 +9,8 @@
  * text fields are child elements holding CDATA.
  */
 
-import { GrapevineFormatError } from './binary-reader';
-import { checkVersion } from './read-binary';
+import { GrapevineFormatError } from './binary-reader.ts';
+import { checkVersion } from './read-binary.ts';
 import {
   DEFAULT_TRAIT_MAX,
   EXPERIENCE_CHANGES,
@@ -19,7 +19,7 @@ import {
   atLeast,
   emptyTraitList,
   inferTraitMaxes,
-} from './shared';
+} from './shared.ts';
 import type {
   Action,
   AprSettings,
@@ -45,13 +45,17 @@ import type {
   TraitList,
   TraitListKey,
   WraithEthnos,
-} from './model';
-import { parseVbDate, parseVbNumber } from './vb-values';
-import { childElements, elementText, parseXml, type XmlElement } from './xml-parser';
+} from './model.ts';
+import { parseVbDate, parseVbNumber } from './vb-values.ts';
+import { childElements, elementText, parseXml, type XmlElement } from './xml-parser.ts';
 
 /** Typed access to an element's attributes, mirroring XMLReaderClass.Get*. */
 class Attributes {
-  constructor(private readonly element: XmlElement) {}
+  private readonly element: XmlElement;
+
+  constructor(element: XmlElement) {
+    this.element = element;
+  }
 
   has(name: string): boolean {
     return this.element.attributes.has(name);

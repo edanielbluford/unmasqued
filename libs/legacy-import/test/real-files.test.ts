@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { readGrapevineFile, type VampireCharacter } from '../src';
+import { readGrapevineFile, type VampireCharacter } from '../src/index.ts';
 
 const fixture = (name: string) =>
   readFileSync(fileURLToPath(new URL(`../../../tests/fixtures/grapevine/${name}`, import.meta.url)));

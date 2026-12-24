@@ -7,7 +7,7 @@ import {
   type MummyCharacter,
   type VampireCharacter,
   type WraithCharacter,
-} from '../src';
+} from '../src/index.ts';
 
 const xml = (body: string) => new TextEncoder().encode(`<?xml version="1.0"?>\r\n${body}`);
 

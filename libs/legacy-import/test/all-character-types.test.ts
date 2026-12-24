@@ -6,8 +6,8 @@
  * that is out of step with the writer fails loudly.
  */
 import { describe, expect, it } from 'vitest';
-import { readGrapevineFile, type Character } from '../src';
-import { emptyTail, exchangeHeader, type Vb6BinaryWriter } from './vb6-binary-writer';
+import { readGrapevineFile, type Character } from '../src/index.ts';
+import { emptyTail, exchangeHeader, type Vb6BinaryWriter } from './vb6-binary-writer.ts';
 
 /** `s:` String, `n:` number, `*List` trait list, as written by OutputToBinary. */
 const WRITERS: Record<string, { code: number; ops: string }> = {

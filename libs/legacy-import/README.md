@@ -40,6 +40,19 @@ The model is in [`src/model.ts`](./src/model.ts). Dates are ISO-8601 strings
 in UTC, or `null` where Grapevine stored no date. Grapevine dates have no
 time zone, so the UTC value is the wall-clock time Grapevine showed.
 
+## Writing code in this package
+
+The package is TypeScript source with no build step. The web app bundles it,
+and the API loads it in Node (in a worker thread, to parse uploads) through
+Node's type stripping. So:
+
+- relative imports end in `.ts` (`from './binary-reader.ts'`), which Node
+  needs; the API and web app compile with `rewriteRelativeImportExtensions`
+  so their own builds accept this;
+- only erasable syntax: no enums, namespaces or constructor parameter
+  properties (`erasableSyntaxOnly` enforces this);
+- type-only imports say `import type` (`verbatimModuleSyntax` enforces this).
+
 ## How it relates to the VB6 source
 
 - `src/read-binary.ts` ports each class's `InputFromBinary` routine in the
