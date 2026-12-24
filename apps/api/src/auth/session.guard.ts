@@ -30,11 +30,16 @@ export class SessionGuard implements CanActivate {
   }
 }
 
-/** The signed-in session, in a route behind {@link SessionGuard}. */
-export const CurrentSession = createParamDecorator((_data: unknown, context: ExecutionContext) => {
-  const identity = context.switchToHttp().getRequest<RequestWithIdentity>()[IDENTITY];
+/** The signed-in session of a request that has passed {@link SessionGuard}. */
+export function sessionOf(request: Request): SessionIdentity {
+  const identity = (request as RequestWithIdentity)[IDENTITY];
   if (identity === undefined) {
-    throw new Error('CurrentSession used on a route without SessionGuard');
+    throw new Error('sessionOf used on a route without SessionGuard');
   }
   return identity;
-});
+}
+
+/** The signed-in session, in a route behind {@link SessionGuard}. */
+export const CurrentSession = createParamDecorator((_data: unknown, context: ExecutionContext) =>
+  sessionOf(context.switchToHttp().getRequest<Request>()),
+);

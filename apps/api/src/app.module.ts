@@ -1,6 +1,7 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module.js';
+import { GamesModule } from './games/games.module.js';
 import { APP_CONFIG, type AppConfig } from './config/app-config.js';
 import { DatabaseModule } from './database/database.js';
 import { HealthController } from './health/health.controller.js';
@@ -13,7 +14,7 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, AuthModule],
+      imports: [DatabaseModule, AuthModule, GamesModule],
       controllers: [HealthController],
       providers: [
         { provide: APP_CONFIG, useValue: config },

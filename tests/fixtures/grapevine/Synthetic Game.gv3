@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<grapevine version="3" chronicle="Sable Harbor" website="https://sable-harbor.example" email="st@example.com" usualtime="Second Saturday, 7 PM" extendedhealth="yes" size="4">
+  <usualplace><![CDATA[Harbor Hall]]></usualplace>
+  <description><![CDATA[A synthetic chronicle for tests. Every name and address in it is made up.]]></description>
+  <calendar lastmodified="1/2/2024">
+    <game date="2/10/2024" time="7:00 PM"><place><![CDATA[Harbor Hall]]></place></game>
+    <game date="3/9/2024" time="7:00 PM"><place><![CDATA[Harbor Hall]]></place></game>
+  </calendar>
+  <award use="XP" name="Attendance" change="1" reason="Came to game"/>
+  <player name="Mara Vale" id="P-1" email="mara@example.com" phone="555-0101" status="Active">
+    <experience unspent="2" earned="10"/>
+    <notes><![CDATA[Prefers email]]></notes>
+  </player>
+  <player name="Rowan Pike" id="P-2" email="rowan@example.com" status="Active">
+    <experience unspent="0" earned="4"/>
+  </player>
+  <player name="Ash Morrow" id="P-3" status="Inactive">
+    <experience unspent="0" earned="0"/>
+  </player>
+  <vampire name="Evelyn Thorne" clan="Greybrook" generation="11" blood="15" tempblood="8" willpower="10"
+           path="Humanity" pathtraits="6" player="Mara Vale" status="Active" startdate="7/12/2023" npc="no">
+    <experience unspent="3" earned="18">
+      <entry date="8/9/2023" change="5" type="0" reason="Story attendance" earned="5" unspent="5"/>
+      <entry date="9/9/2023" change="2" type="3" reason="Bought Quick" earned="5" unspent="3"/>
+    </experience>
+    <traitlist name="Physical" abc="yes" display="1">
+      <trait name="Quick" val="2"/>
+    </traitlist>
+    <traitlist name="Disciplines" abc="no" display="5">
+      <trait name="Veil: Fade from Sight" val="3" note="basic"/>
+    </traitlist>
+  </vampire>
+  <mortal name="Dana Reyes" player="rowan pike " status="Active" willpower="4" humanity="7"/>
+  <vampire name="The Harbormaster" clan="Nosferatu" player="" status="Active" npc="yes"/>
+  <werewolf name="Grey Fang" tribe="Silver Fangs" auspice="Philodox" rage="5" player="Nobody Listed" status="Active"/>
+  <item name="Lantern" type="Equipment"/>
+  <item name="Silver Knife" type="Weapon" level="2"/>
+  <plot name="The Drowned Bell"/>
+  <rumor title="Strange coughs" category="1" done="no"/>
+</grapevine>
